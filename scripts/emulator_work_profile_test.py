@@ -119,6 +119,13 @@ def work_user():
     return next((number for number, _ in users if number != "0"), None)
 
 
+allowed = {f"{APP}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"}  # added by AndroidX, private to the app
+section = shell(f"dumpsys package {APP}").split("requested permissions:")[1].split("install permissions:")[0]
+requested = set(re.findall(r"^\s+([\w.]+\.[A-Z_]+)", section, re.M))
+if requested - allowed:
+    fail(f"unexpected permissions: {requested - allowed}")
+print("ZTEST PASS requests no permissions of its own:", requested)
+
 open_app()
 expect("Ready to set up")
 shot("1-home")
