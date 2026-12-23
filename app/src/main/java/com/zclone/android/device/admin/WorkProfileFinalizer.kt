@@ -27,7 +27,17 @@ object WorkProfileFinalizer {
             IntentFilter(AddToWorkActivity.ACTION).apply { addCategory(Intent.CATEGORY_DEFAULT) },
             DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT,
         )
+        enablePlayStore(policy, admin)
         policy.setProfileEnabled(admin)
         return true
+    }
+
+    /** Some Android versions leave Play Store off in a new Work Profile. */
+    private fun enablePlayStore(policy: DevicePolicyManager, admin: ComponentName) {
+        try {
+            policy.enableSystemApp(admin, AddToWorkActivity.PLAY_STORE)
+        } catch (_: IllegalArgumentException) {
+            // This device has no Play Store. The app explains that when it is needed.
+        }
     }
 }

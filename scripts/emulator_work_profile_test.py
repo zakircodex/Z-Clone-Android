@@ -170,6 +170,7 @@ open_app()
 need("Apps", scroll=False)
 expect("Work: Not installed")
 shot("7-apps")
+print("ZTEST store:", re.findall(rf"User {user}:.*", shell("dumpsys package com.android.vending"))[:1])
 adb("logcat", "-c")
 need("Add to Work", scroll=False)
 if "com.android.vending" in shell(f"pm list packages --user {user}"):
