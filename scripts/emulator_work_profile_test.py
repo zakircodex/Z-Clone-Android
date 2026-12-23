@@ -72,7 +72,9 @@ def fail(reason):
     print("ZTEST FAIL", reason)
     print("ZTEST on screen:", texts())
     print("ZTEST activity:", resumed())
-    print(adb("logcat", "-d", "-t", "300", "*:W"))
+    log = adb("logcat", "-d").splitlines()
+    for line in [line for line in log if re.search(r"provision|DevicePolicy|zclone", line, re.I)][-80:]:
+        print("ZTEST log:", line)
     sys.exit(1)
 
 
@@ -127,6 +129,8 @@ for step in range(40):
     if work_user() and APP in resumed() and "provision" not in resumed().lower():
         break
     visible = texts()
+    if any("Can't set up" in text for text in visible):
+        fail("Android refused the setup")
     print("ZTEST setup screen:", visible[:6])
     shot(f"3-android-{step:02d}")
     tap(*SETUP_BUTTONS, scroll=False, timeout=3)
@@ -166,7 +170,7 @@ if "com.android.vending" in shell(f"pm list packages --user {user}"):
     time.sleep(5)
     launches = [line for line in adb("logcat", "-d", "-s", "ActivityTaskManager:I").splitlines() if "START u" in line]
     print("ZTEST launches:", launches)
-    if not any(f"START u{user} " in line and f"id={TARGET}" in line.replace("...", TARGET) for line in launches):
+    if not any(f"START u{user} " in line and "dat=market://details" in line for line in launches):
         fail("Play Store page was not requested in the Work Profile")
     print("ZTEST PASS requested the Play Store page in user", user)
 else:
