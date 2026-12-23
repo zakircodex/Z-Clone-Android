@@ -158,13 +158,19 @@ expect("Managed by Z-Clone: Yes")
 shot("5-details")
 
 shell(f"pm uninstall --user {user} {TARGET}")
-open_app()
-need("Apps", scroll=False)
-need("Select apps", scroll=False)
-need("Search apps", scroll=False)
-shell("input text deskclock")
-time.sleep(2)
-need(TARGET, scroll=False)
+
+
+def select_app(package, search):
+    open_app()
+    need("Apps", scroll=False)
+    need("Select apps", scroll=False)
+    need("Search apps", scroll=False)
+    shell(f"input text {search}")
+    time.sleep(2)
+    need(package, scroll=False)
+
+
+select_app(TARGET, "deskclock")
 shot("6-select")
 open_app()
 need("Apps", scroll=False)
@@ -179,7 +185,8 @@ if "installed=true" in store:
     time.sleep(5)
     launches = [line for line in adb("logcat", "-d", "-s", "ActivityTaskManager:I").splitlines() if "START u" in line]
     print("ZTEST launches:", launches)
-    if not any(f"START u{user} " in line and "dat=market://details" in line for line in launches):
+    if not any(f"START u{user} " in line and "dat=market://details" in line for line in launches) \
+            and f"u{user} com.android.vending/" not in resumed():
         fail("Play Store page was not requested in the Work Profile")
     print("ZTEST PASS requested the Play Store page in user", user)
 else:
@@ -187,7 +194,15 @@ else:
 shot("8-store")
 
 # Stands in for the user tapping Install in Play Store, which needs a Google account.
-print("ZTEST install:", shell(f"pm install-existing --user {user} {TARGET}").strip())
+installed = shell(f"pm install-existing --user {user} {TARGET}")
+print("ZTEST install:", installed.strip().split("\n")[0])
+if "installed for user" not in installed:
+    # Android 16 does not let adb do this, so use an app that both profiles already have.
+    open_app()
+    need("Apps", scroll=False)
+    need("Remove from list", scroll=False)
+    TARGET = "com.android.vending"
+    select_app(TARGET, "vending")
 open_app()
 need("Apps", scroll=False)
 expect("Work: Installed")

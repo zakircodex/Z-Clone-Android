@@ -5,7 +5,7 @@ GitHub Actions runs these checks on every push. See the repository's **Actions**
 - **Build:** debug and release builds, Android lint, unit tests
 - **Emulators (Android 11, 14 and 16):** a storage test, then `scripts/emulator_work_profile_test.py`
 
-The emulator script goes through Android's real setup screens, checks that the Work Profile exists, asks for an app's Play Store page in it, and opens the personal and work copies separately. It uses a command in place of tapping Install, because Play Store needs a Google account.
+The emulator script goes through Android's real setup screens, checks that the Work Profile exists, asks for an app's Play Store page in it, and opens the personal and work copies separately. It uses a command in place of tapping Install, because Play Store needs a Google account. Android 16 refuses that command, so there the script opens an app that both profiles already have.
 
 ## Android 15
 
