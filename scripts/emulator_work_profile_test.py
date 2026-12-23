@@ -83,6 +83,7 @@ def expect(label, timeout=30):
     while time.time() < end:
         if any(label in text for text in texts()):
             print("ZTEST PASS shows:", label)
+            time.sleep(2)  # let the list settle before the next tap
             return
         time.sleep(1)
     fail(f"did not show: {label}")
