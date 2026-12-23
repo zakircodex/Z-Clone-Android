@@ -2,9 +2,9 @@
 
 An Android Work Profile assistant built with Kotlin and Jetpack Compose. It helps authorized team members set up and use a second, separate installation of supported apps through Android's official Work Profile.
 
-**Status:** Phase 2 (project initialization). The app shows one basic screen; Work Profile features are not added yet.
+**Status:** 0.1.0, test version. It passes automated tests on Android emulators and has not been tested on a real phone yet. Read [the Play Protect limitation](docs/LIMITATIONS_AND_PRIVACY.md) before sharing it.
 
-## What it aims to do
+## What it does
 
 - Check whether a device supports a Work Profile
 - Guide the user through Android's official setup flow
@@ -17,7 +17,7 @@ An Android Work Profile assistant built with Kotlin and Jetpack Compose. It help
 - Read messages, notifications, OTPs or passwords
 - Silently create profiles, or silently install or remove apps
 
-## Planned technology
+## Technology
 
 Kotlin, Jetpack Compose, Material 3, MVVM with Clean Architecture, Hilt, Room, DataStore, Coroutines and Flow, Gradle Kotlin DSL.
 
@@ -26,6 +26,9 @@ Kotlin, Jetpack Compose, Material 3, MVVM with Clean Architecture, Hilt, Room, D
 - [Roadmap](docs/ROADMAP.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Limitations and privacy](docs/LIMITATIONS_AND_PRIVACY.md)
+- [Testing](docs/TESTING.md)
+- [Release, installation and updates](docs/RELEASE.md)
+- [Release notes](docs/RELEASE_NOTES.md)
 - [Git workflow](docs/GIT_WORKFLOW.md)
 
 ## Distribution

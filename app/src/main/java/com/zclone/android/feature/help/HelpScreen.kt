@@ -10,6 +10,7 @@ import com.zclone.android.core.ui.ScreenColumn
 private val topics = listOf(
     R.string.help_start_title to R.string.help_start_text,
     R.string.help_blocked_title to R.string.help_blocked_text,
+    R.string.help_update_title to R.string.help_update_text,
     R.string.help_protect_title to R.string.help_protect_text,
     R.string.help_store_title to R.string.help_store_text,
     R.string.help_paused_title to R.string.help_paused_text,

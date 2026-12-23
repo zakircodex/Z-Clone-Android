@@ -42,7 +42,7 @@
     <string name="setup_before_one">You get one extra copy of an app, not several.</string>
     <string name="setup_before_delete">Removing the Work Profile later deletes every app and all data inside it.</string>
     <string name="setup_before_protect">Google Play Protect may block setup because this app is not on Google\'s approved list.</string>
-    <string name="setup_not_finished">Setup was not finished. Nothing was changed by Z-Clone.</string>
+    <string name="setup_not_finished">Setup was not finished. See Help for what to check.</string>
     <string name="setup_unavailable">Android\'s setup screen is not available on this device.</string>
     <string name="check_title">Device check</string>
     <string name="check_row">%1$s: %2$s</string>
@@ -86,6 +86,8 @@
     <string name="help_start_text">1. Set up the Work Profile from Home.\n2. Open Apps and select the apps you want.\n3. Tap Add to Work, then Install in Play Store.\n4. Come back and tap Open Work.</string>
     <string name="help_blocked_title">Setup is not allowed</string>
     <string name="help_blocked_text">A device usually has one Work Profile. Check Android settings for an existing Work Profile, a second-space feature from the phone maker, or management by an organization. If an organization manages the phone, ask its administrator.</string>
+    <string name="help_update_title">Android says it can\'t set up the device</string>
+    <string name="help_update_text">Newer Android versions may update Google Play services during setup. Connect to the internet, open Play Store, install any updates, restart the phone and try again. If an administrator manages the phone, ask them.</string>
     <string name="help_protect_title">Play Protect blocked the app</string>
     <string name="help_protect_text">Google checks apps that manage profiles against an approved list. Stop there and tell the person who gave you Z-Clone. A Work Profile created by an approved management app also works with Z-Clone.</string>
     <string name="help_store_title">Play Store asks for an account</string>

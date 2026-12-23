@@ -1,20 +1,31 @@
 # Limitations and privacy
 
-## Known constraints
+## Play Protect may block Z-Clone
 
-- The target is one Work Profile per device, so two environments in total.
-- The user must start and approve Work Profile setup.
-- The app that creates the profile becomes its administrator (profile owner).
-- A device that already has a Work Profile, or is managed by an organization, may refuse setup.
-- Removing the Work Profile deletes the apps and data inside it. The app must explain this first.
+Google keeps a list of approved apps that may manage Android profiles and devices. Reports since 2025 say Play Protect blocks apps that are not on it during installation or setup. Z-Clone is not on that list. Test on a real phone before promising the app to anyone.
 
-Behavior on specific devices is **unverified** until it is tested in Phase 3.
+If it is blocked, there are two legitimate routes:
 
-## Privacy rules
+- Ask Google to review the app through the Play Protect appeals form.
+- Create the Work Profile with an approved management app. Z-Clone detects that profile and can open apps in it.
 
-- Store only Z-Clone's own settings.
-- Never collect OTPs, passwords, messages or notification content.
-- Never bypass another app's authentication or modify its APK.
-- Never silently install or remove apps.
-- Request only the permissions a feature needs.
-- Use Android Keystore for any sensitive local secret.
+Do not ask team members to turn Play Protect off.
+
+## Other limits
+
+- One Work Profile per device in normal use: two copies of an app in total.
+- The user must start and approve setup. Z-Clone cannot do it silently.
+- The user installs work apps from Play Store and needs a Google account inside the Work Profile.
+- A device managed by an organization, or one that already has a Work Profile, may refuse setup.
+- Newer Android versions may need internet access during setup to update Google Play services.
+- Before Android 15, a phone maker's "dual apps" profile may be mistaken for a Work Profile.
+- The in-app language choice needs Android 13. Older versions follow the phone's language.
+- Removing the Work Profile deletes all apps and data inside it. This is done in Android settings.
+
+## Privacy
+
+- Z-Clone requests no permissions of its own, including internet access.
+- It stores the package names of selected apps and the theme choice, only on the device.
+- It never reads messages, notifications, OTPs or passwords, and never changes other apps.
+- It sets no password, lock or wipe policy in the Work Profile.
+- It holds no secrets, so Android Keystore is not used.

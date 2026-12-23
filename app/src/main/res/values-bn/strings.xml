@@ -40,7 +40,7 @@
     <string name="setup_before_one">একটি অ্যাপের একটিই বাড়তি কপি পাবেন, একাধিক নয়।</string>
     <string name="setup_before_delete">পরে Work Profile মুছলে তার ভেতরের সব অ্যাপ ও ডেটা মুছে যাবে।</string>
     <string name="setup_before_protect">এই অ্যাপ Google-এর অনুমোদিত তালিকায় নেই, তাই Google Play Protect সেট আপ আটকাতে পারে।</string>
-    <string name="setup_not_finished">সেট আপ শেষ হয়নি। Z-Clone কিছু বদলায়নি।</string>
+    <string name="setup_not_finished">সেট আপ শেষ হয়নি। কী দেখতে হবে তা সাহায্য অংশে আছে।</string>
     <string name="setup_unavailable">এই ফোনে Android-এর সেট আপ স্ক্রিন নেই।</string>
     <string name="check_title">ফোন পরীক্ষা</string>
     <string name="check_row">%1$s: %2$s</string>
@@ -84,6 +84,8 @@
     <string name="help_start_text">১. হোম থেকে Work Profile সেট আপ করুন।\n২. অ্যাপ অংশে গিয়ে পছন্দের অ্যাপ বাছুন।\n৩. Work-এ যোগ করুন চাপুন, তারপর Play Store-এ Install চাপুন।\n৪. ফিরে এসে Work খুলুন চাপুন।</string>
     <string name="help_blocked_title">সেট আপ করা যাচ্ছে না</string>
     <string name="help_blocked_text">একটি ফোনে সাধারণত একটিই Work Profile থাকে। Android সেটিংসে দেখুন আগে থেকে Work Profile, ফোন নির্মাতার second space, বা কোনো প্রতিষ্ঠানের নিয়ন্ত্রণ আছে কি না। প্রতিষ্ঠানের ফোন হলে তার অ্যাডমিনকে জিজ্ঞাসা করুন।</string>
+    <string name="help_update_title">Android বলছে সেট আপ করা যাবে না</string>
+    <string name="help_update_text">নতুন Android সেট আপের সময় Google Play services আপডেট করতে পারে। ইন্টারনেট চালু করুন, Play Store খুলে আপডেট দিন, ফোন রিস্টার্ট করে আবার চেষ্টা করুন। ফোনটি কোনো অ্যাডমিনের নিয়ন্ত্রণে থাকলে তাঁকে জিজ্ঞাসা করুন।</string>
     <string name="help_protect_title">Play Protect অ্যাপ আটকেছে</string>
     <string name="help_protect_text">যেসব অ্যাপ প্রোফাইল পরিচালনা করে, Google সেগুলো অনুমোদিত তালিকার সঙ্গে মেলায়। এমন হলে থামুন এবং যিনি Z-Clone দিয়েছেন তাঁকে জানান। অনুমোদিত কোনো management অ্যাপের তৈরি Work Profile দিয়েও Z-Clone কাজ করে।</string>
     <string name="help_store_title">Play Store অ্যাকাউন্ট চাইছে</string>
