@@ -20,11 +20,12 @@ object WorkProfileFinalizer {
         policy.setProfileName(admin, context.getString(R.string.work_profile_name))
         // The only link between the profiles: the personal copy may ask the work copy
         // to open an app's Play Store page.
+        // This flag lets the work copy receive requests that the personal copy sends.
         policy.clearCrossProfileIntentFilters(admin)
         policy.addCrossProfileIntentFilter(
             admin,
             IntentFilter(AddToWorkActivity.ACTION).apply { addCategory(Intent.CATEGORY_DEFAULT) },
-            DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED,
+            DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT,
         )
         policy.setProfileEnabled(admin)
         return true
