@@ -159,8 +159,18 @@ open_app()
 need("Apps", scroll=False)
 expect("Work: Not installed")
 shot("7-apps")
+adb("logcat", "-c")
 need("Add to Work", scroll=False)
-expect_resumed("com.android.vending", user)
+if "com.android.vending" in shell(f"pm list packages --user {user}"):
+    # Play Store may close itself on an emulator without an account, so read the launch log.
+    time.sleep(5)
+    launches = [line for line in adb("logcat", "-d", "-s", "ActivityTaskManager:I").splitlines() if "START u" in line]
+    print("ZTEST launches:", launches)
+    if not any(f"START u{user} " in line and f"id={TARGET}" in line.replace("...", TARGET) for line in launches):
+        fail("Play Store page was not requested in the Work Profile")
+    print("ZTEST PASS requested the Play Store page in user", user)
+else:
+    expect("Play Store is not available in the Work Profile")
 shot("8-store")
 
 # Stands in for the user tapping Install in Play Store, which needs a Google account.
