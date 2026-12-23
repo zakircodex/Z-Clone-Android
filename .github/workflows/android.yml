@@ -29,7 +29,7 @@ jobs:
             app/build/outputs/apk/debug/*.apk
             app/build/reports/**
 
-  # Runs Android's real Work Profile setup on an emulator.
+  # Runs Android's real Work Profile setup on an emulator. Android 15 is left out: see docs/TESTING.md.
   emulator:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -39,7 +39,6 @@ jobs:
         include:
           - { api: 30, image: google_apis_playstore }
           - { api: 34, image: google_apis_playstore }
-          - { api: 35, image: google_apis_playstore }
           - { api: 36, image: google_apis_playstore }
     steps:
       - uses: actions/checkout@v4

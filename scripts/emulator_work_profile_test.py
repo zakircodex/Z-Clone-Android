@@ -170,10 +170,11 @@ open_app()
 need("Apps", scroll=False)
 expect("Work: Not installed")
 shot("7-apps")
-print("ZTEST store:", re.findall(rf"User {user}:.*", shell("dumpsys package com.android.vending"))[:1])
+store = "".join(re.findall(rf"User {user}:.*", shell("dumpsys package com.android.vending"))[:1])
+print("ZTEST store:", store)
 adb("logcat", "-c")
 need("Add to Work", scroll=False)
-if "com.android.vending" in shell(f"pm list packages --user {user}"):
+if "installed=true" in store:
     # Play Store may close itself on an emulator without an account, so read the launch log.
     time.sleep(5)
     launches = [line for line in adb("logcat", "-d", "-s", "ActivityTaskManager:I").splitlines() if "START u" in line]
