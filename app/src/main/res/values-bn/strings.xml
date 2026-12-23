@@ -10,7 +10,6 @@
     <string name="action_set_up">Work Profile সেট আপ করুন</string>
     <string name="action_start_setup">সেট আপ শুরু করুন</string>
     <string name="action_details">বিস্তারিত দেখুন</string>
-    <string name="action_manage_apps">অ্যাপ পরিচালনা করুন</string>
     <string name="action_select_apps">অ্যাপ বাছুন</string>
     <string name="action_open_personal">Personal খুলুন</string>
     <string name="action_open_work">Work খুলুন</string>
@@ -31,8 +30,16 @@
     <string name="state_paused_text">Quick settings বা অ্যাপ তালিকার Work ট্যাব থেকে work apps চালু না করা পর্যন্ত Work অ্যাপ খুলবে না।</string>
     <string name="state_inside">এটি Work কপি</string>
     <string name="state_inside_text">দুই প্রোফাইল পরিচালনা করতে Personal অ্যাপের Z-Clone ব্যবহার করুন। এই কপিটি রেখে দিন।</string>
-    <string name="dashboard_apps_title">আপনার অ্যাপ</string>
     <string name="dashboard_apps_empty">এখনো কোনো অ্যাপ বাছা হয়নি।</string>
+    <string name="home_empty">এখান থেকে যে অ্যাপ খুলতে চান, + চেপে যোগ করুন।</string>
+    <string name="home_hint">নাম বদলাতে আইকন চেপে ধরে রাখুন।</string>
+    <string name="home_add_work">Work কপি যোগ করুন</string>
+    <string name="home_rename_title">এই কপির নাম দিন</string>
+    <string name="home_rename_hint">যেমন: অফিস, Support</string>
+    <string name="action_rename">নাম বদলান</string>
+    <string name="action_save">সেভ করুন</string>
+    <string name="action_open_twin">Twin খুলুন</string>
+    <string name="profile_twin">Twin</string>
     <string name="dashboard_device_title">এই ফোন</string>
     <string name="android_version">Android %1$s (API %2$d)</string>
     <string name="setup_before_title">শুরু করার আগে</string>
@@ -74,7 +81,7 @@
     <string name="language_english">English</string>
     <string name="language_bengali">বাংলা</string>
     <string name="settings_list">অ্যাপ তালিকা</string>
-    <string name="settings_list_text">আপনি যে অ্যাপগুলো বেছেছেন, Z-Clone শুধু তাদের নাম রাখে।</string>
+    <string name="settings_list_text">Z-Clone শুধু আপনার অ্যাপ তালিকা ও কপিগুলোর দেওয়া নাম রাখে।</string>
     <string name="settings_list_confirm">এতে Z-Clone-এর তালিকা মুছে যাবে। কোনো অ্যাপ আনইনস্টল হবে না, অ্যাপের ডেটাও মুছবে না।</string>
     <string name="settings_list_cleared">তালিকা মোছা হয়েছে।</string>
     <string name="settings_remove_profile">Work Profile মুছে ফেলা</string>
@@ -94,12 +101,8 @@
     <string name="help_paused_text">Work Profile বন্ধ করা আছে। Quick settings বা অ্যাপ তালিকার Work ট্যাব থেকে work apps চালু করুন।</string>
     <string name="help_accounts_title">দ্বিতীয় কপিতে সাইন ইন</string>
     <string name="help_accounts_text">Work কপি একটি নতুন ইনস্টলেশন, এতে আলাদা করে সাইন ইন করতে হয়। প্রতিটি অ্যাপের নিজস্ব অ্যাকাউন্টের নিয়ম মানতে হবে।</string>
-    <string name="help_limit_title">কয়টি কপি সম্ভব</string>
-    <string name="help_limit_text">দুটি: একটি Personal ও একটি Work। Android সীমাহীন কপি দেয় না।</string>
+    <string name="help_limit_title">একাধিক অ্যাকাউন্ট চালানো</string>
+    <string name="help_limit_text">১. অনেক অ্যাপ নিজেই একাধিক অ্যাকাউন্ট রাখতে পারে। WhatsApp-এ দুটি, Telegram-এ তিনটি, Premium হলে চারটি। অ্যাপের সেটিংসে Add account খুঁজুন।\n২. Work কপিতেও আবার ততগুলো রাখা যায়।\n৩. কিছু ফোন আরও একটি কপি বানাতে পারে। Android সেটিংসে App Twin বা Dual Apps খুঁজুন।\n৪. প্রতিটি অ্যাকাউন্টে আলাদা নম্বর লাগে, আর প্রতিটি অ্যাপের নিয়ম মানতে হবে।</string>
     <string name="help_privacy_title">গোপনীয়তা</string>
     <string name="help_privacy_text">Z-Clone মেসেজ, নোটিফিকেশন, কোড বা পাসওয়ার্ড পড়ে না। এর ইন্টারনেট অনুমতি নেই, আর এটি শুধু আপনার অ্যাপ তালিকা ও সেটিংস এই ফোনে রাখে।</string>
-    <plurals name="dashboard_apps_count">
-        <item quantity="one">%1$dটি অ্যাপ বাছা হয়েছে, %2$dটি Work Profile-এ আছে।</item>
-        <item quantity="other">%1$dটি অ্যাপ বাছা হয়েছে, %2$dটি Work Profile-এ আছে।</item>
-    </plurals>
 </resources>

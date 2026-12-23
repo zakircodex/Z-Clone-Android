@@ -12,7 +12,6 @@
     <string name="action_set_up">Set up Work Profile</string>
     <string name="action_start_setup">Start setup</string>
     <string name="action_details">See details</string>
-    <string name="action_manage_apps">Manage apps</string>
     <string name="action_select_apps">Select apps</string>
     <string name="action_open_personal">Open Personal</string>
     <string name="action_open_work">Open Work</string>
@@ -33,8 +32,16 @@
     <string name="state_paused_text">Work apps cannot open until you turn work apps on in Android quick settings or the Work tab of your app list.</string>
     <string name="state_inside">This is the Work copy</string>
     <string name="state_inside_text">Use Z-Clone from your personal apps to manage both profiles. Keep this copy installed.</string>
-    <string name="dashboard_apps_title">Your apps</string>
     <string name="dashboard_apps_empty">No apps selected yet.</string>
+    <string name="home_empty">Tap + to add the apps you want to open from here.</string>
+    <string name="home_hint">Press and hold an icon to rename it.</string>
+    <string name="home_add_work">Add Work copy</string>
+    <string name="home_rename_title">Name this copy</string>
+    <string name="home_rename_hint">For example: Office, Support</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_save">Save</string>
+    <string name="action_open_twin">Open Twin</string>
+    <string name="profile_twin">Twin</string>
     <string name="dashboard_device_title">This device</string>
     <string name="android_version">Android %1$s (API %2$d)</string>
     <string name="setup_before_title">Before you start</string>
@@ -76,7 +83,7 @@
     <string name="language_english">English</string>
     <string name="language_bengali">Bengali</string>
     <string name="settings_list">App list</string>
-    <string name="settings_list_text">Z-Clone stores only the names of the apps you selected.</string>
+    <string name="settings_list_text">Z-Clone stores only your app list and the names you gave to copies.</string>
     <string name="settings_list_confirm">This clears your list in Z-Clone. No app is uninstalled and no app data is deleted.</string>
     <string name="settings_list_cleared">List cleared.</string>
     <string name="settings_remove_profile">Remove the Work Profile</string>
@@ -96,12 +103,8 @@
     <string name="help_paused_text">The Work Profile is paused. Turn work apps on in quick settings or in the Work tab of your app list.</string>
     <string name="help_accounts_title">Signing in to the second copy</string>
     <string name="help_accounts_text">The Work copy is a fresh installation with its own sign-in. Each app\'s own account rules still apply.</string>
-    <string name="help_limit_title">How many copies are possible</string>
-    <string name="help_limit_text">Two: one Personal and one Work. Android does not offer unlimited copies.</string>
+    <string name="help_limit_title">Using several accounts</string>
+    <string name="help_limit_text">1. Many apps hold several accounts by themselves. WhatsApp allows two. Telegram allows three, or four with Premium. Look for Add account in the app\'s settings.\n2. The Work copy can hold the same number again.\n3. Some phones can make one more copy. Search for App Twin or Dual Apps in Android settings.\n4. Each account needs its own phone number, and each app\'s rules apply.</string>
     <string name="help_privacy_title">Privacy</string>
     <string name="help_privacy_text">Z-Clone does not read messages, notifications, codes or passwords. It has no internet permission, and stores only your app list and settings on this phone.</string>
-    <plurals name="dashboard_apps_count">
-        <item quantity="one">%1$d app selected, %2$d in the Work Profile.</item>
-        <item quantity="other">%1$d apps selected, %2$d in the Work Profile.</item>
-    </plurals>
 </resources>
