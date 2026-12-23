@@ -2,7 +2,7 @@
 
 An Android Work Profile assistant built with Kotlin and Jetpack Compose. It helps authorized team members set up and use a second, separate installation of supported apps through Android's official Work Profile.
 
-**Status:** Phase 1 (repository setup). There is no app code yet.
+**Status:** Phase 2 (project initialization). The app shows one basic screen; Work Profile features are not added yet.
 
 ## What it aims to do
 

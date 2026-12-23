@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Z-Clone</string>
+    <string name="dashboard_subtitle">Work Profile assistant</string>
+    <string name="dashboard_android_version">Android %1$s (API %2$d)</string>
+    <string name="dashboard_status">Basic app is running. Work Profile features are not added yet.</string>
+</resources>
