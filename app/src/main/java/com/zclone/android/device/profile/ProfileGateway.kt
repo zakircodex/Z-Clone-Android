@@ -41,7 +41,7 @@ class ProfileGateway @Inject constructor(
 
     fun readFacts(): DeviceFacts {
         val packages = context.packageManager
-        val inside = userManager.isManagedProfile
+        val inside = isInsideWorkProfile()
         val work = if (inside) null else workUser()
         val action = DevicePolicyManager.ACTION_PROVISION_MANAGED_PROFILE
         return DeviceFacts(
@@ -111,6 +111,14 @@ class ProfileGateway @Inject constructor(
             context.unregisterReceiver(receiver)
         }
     }.conflate()
+
+    /** Before Android 11 only the administrator can tell, which covers profiles made by Z-Clone. */
+    private fun isInsideWorkProfile(): Boolean =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            userManager.isManagedProfile
+        } else {
+            policyManager.isProfileOwnerApp(context.packageName)
+        }
 
     /**
      * Android 15 can say exactly what kind of profile this is. Older versions cannot, so any

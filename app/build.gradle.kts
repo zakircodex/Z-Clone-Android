@@ -57,6 +57,10 @@ android {
         compose = true
         buildConfig = true
     }
+
+    lint {
+        textReport = true
+    }
 }
 
 kotlin {
