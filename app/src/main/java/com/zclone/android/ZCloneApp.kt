@@ -34,8 +34,8 @@ import com.zclone.android.feature.workprofile.WorkProfileScreen
 
 private enum class Destination(
     val route: String,
-    @StringRes val title: Int,
-    @DrawableRes val icon: Int? = null,
+    @param:StringRes val title: Int,
+    @param:DrawableRes val icon: Int? = null,
 ) {
     DASHBOARD("dashboard", R.string.nav_dashboard, R.drawable.ic_home),
     APPS("apps", R.string.nav_apps, R.drawable.ic_apps),
