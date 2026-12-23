@@ -1,8 +1,11 @@
 package com.zclone.android.domain.usecase
 
+import com.zclone.android.domain.model.AppCopy
 import com.zclone.android.domain.model.ManagedApp
+import com.zclone.android.domain.model.ProfileType
 import com.zclone.android.domain.model.WorkProfileStatus
 import com.zclone.android.domain.repository.AppsRepository
+import com.zclone.android.domain.repository.CopyNamesRepository
 import com.zclone.android.domain.repository.SelectedAppsRepository
 import com.zclone.android.domain.repository.WorkProfileRepository
 import javax.inject.Inject
@@ -26,6 +29,27 @@ class ObserveSelectedAppsUseCase @Inject constructor(
             all.filter { it.packageName in chosen }
         }
 }
+
+data class HomeApps(
+    val copies: List<AppCopy>,
+    /** Selected apps that have no Work copy yet. */
+    val missingInWork: List<ManagedApp>,
+)
+
+class ObserveHomeAppsUseCase @Inject constructor(
+    private val observeSelected: ObserveSelectedAppsUseCase,
+    private val names: CopyNamesRepository,
+) {
+    operator fun invoke(): Flow<HomeApps> =
+        combine(observeSelected(), names.names) { apps, custom -> toHomeApps(apps, custom) }
+}
+
+fun toHomeApps(apps: List<ManagedApp>, names: Map<Pair<String, ProfileType>, String>) = HomeApps(
+    copies = apps.flatMap { app ->
+        app.profiles.map { AppCopy(app.packageName, app.label, it, names[app.packageName to it]) }
+    },
+    missingInWork = apps.filter { !it.inWork },
+)
 
 class SearchAppsUseCase @Inject constructor() {
     operator fun invoke(apps: List<ManagedApp>, query: String): List<ManagedApp> {

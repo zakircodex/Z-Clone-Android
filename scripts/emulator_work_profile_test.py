@@ -213,6 +213,24 @@ need("Apps", scroll=False)
 need("Open Personal", scroll=False)
 expect_resumed(TARGET, 0)
 
+# The home screen: rename the Work copy, then open it by its new name.
+open_app()
+expect("Press and hold an icon")
+shot("9-home")
+work_label = [node for node in nodes() if node.get("text") == "Work"]
+if not work_label:
+    fail("no Work icon on the home screen")
+x, y = center(work_label[0])
+shell(f"input swipe {x} {y} {x} {y} 1200")
+expect("Name this copy")
+need("For example: Office, Support", scroll=False)
+shell("input text Office")
+need("Save", scroll=False)
+expect("Office")
+shot("9-renamed")
+need("Office", scroll=False)
+expect_resumed(TARGET, user)
+
 open_app()
 need("Settings", scroll=False)
 need("Dark", scroll=False)

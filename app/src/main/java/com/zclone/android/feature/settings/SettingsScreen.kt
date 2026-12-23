@@ -39,6 +39,7 @@ import com.zclone.android.R
 import com.zclone.android.core.ui.InfoCard
 import com.zclone.android.core.ui.ScreenColumn
 import com.zclone.android.domain.model.ThemeMode
+import com.zclone.android.domain.repository.CopyNamesRepository
 import com.zclone.android.domain.repository.SelectedAppsRepository
 import com.zclone.android.domain.repository.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -51,6 +52,7 @@ import kotlinx.coroutines.launch
 class SettingsViewModel @Inject constructor(
     private val settings: SettingsRepository,
     private val selectedApps: SelectedAppsRepository,
+    private val copyNames: CopyNamesRepository,
 ) : ViewModel() {
     val themeMode = settings.themeMode
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ThemeMode.SYSTEM)
@@ -60,7 +62,10 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun clearList() {
-        viewModelScope.launch { selectedApps.clear() }
+        viewModelScope.launch {
+            selectedApps.clear()
+            copyNames.clear()
+        }
     }
 }
 

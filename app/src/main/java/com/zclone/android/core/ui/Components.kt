@@ -25,10 +25,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.zclone.android.R
 import com.zclone.android.domain.model.AppActionResult
 import com.zclone.android.domain.model.ProfileState
+import com.zclone.android.domain.model.ProfileType
 
 @Composable
 fun ScreenColumn(content: @Composable ColumnScope.() -> Unit) {
@@ -67,11 +69,18 @@ fun LoadingBox() {
 }
 
 @Composable
-fun AppIcon(packageName: String, load: suspend (String) -> Bitmap?) {
+fun AppIcon(packageName: String, load: suspend (String) -> Bitmap?, size: Dp = 40.dp) {
     val icon by produceState<Bitmap?>(initialValue = null, packageName) { value = load(packageName) }
-    Box(modifier = Modifier.size(40.dp)) {
+    Box(modifier = Modifier.size(size)) {
         icon?.let { Image(it.asImageBitmap(), contentDescription = null, modifier = Modifier.fillMaxSize()) }
     }
+}
+
+@StringRes
+fun ProfileType.title(): Int = when (this) {
+    ProfileType.PERSONAL -> R.string.profile_personal
+    ProfileType.WORK -> R.string.profile_work
+    ProfileType.TWIN -> R.string.profile_twin
 }
 
 @StringRes

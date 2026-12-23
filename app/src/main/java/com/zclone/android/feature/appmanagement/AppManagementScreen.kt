@@ -124,6 +124,11 @@ fun AppManagementScreen(
                                 Text(stringResource(R.string.action_add_to_work))
                             }
                         }
+                        if (app.inTwin) {
+                            OutlinedButton(onClick = { report(viewModel.open(app, ProfileType.TWIN)) }) {
+                                Text(stringResource(R.string.action_open_twin))
+                            }
+                        }
                         TextButton(onClick = { viewModel.removeFromList(app) }) {
                             Text(stringResource(R.string.action_remove_from_list))
                         }

@@ -6,6 +6,8 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.zclone.android.core.database.CopyNameDao
+import com.zclone.android.core.database.CopyNameEntity
 import com.zclone.android.core.database.SelectedAppDao
 import com.zclone.android.core.database.SelectedAppEntity
 import com.zclone.android.device.apps.AppsGateway
@@ -16,6 +18,7 @@ import com.zclone.android.domain.model.ManagedApp
 import com.zclone.android.domain.model.ProfileType
 import com.zclone.android.domain.model.ThemeMode
 import com.zclone.android.domain.repository.AppsRepository
+import com.zclone.android.domain.repository.CopyNamesRepository
 import com.zclone.android.domain.repository.SelectedAppsRepository
 import com.zclone.android.domain.repository.SettingsRepository
 import com.zclone.android.domain.repository.WorkProfileRepository
@@ -78,6 +81,29 @@ class SelectedAppsRepositoryImpl @Inject constructor(
 
     override suspend fun setSelected(packageName: String, selected: Boolean) {
         if (selected) dao.insert(SelectedAppEntity(packageName)) else dao.delete(packageName)
+    }
+
+    override suspend fun clear() = dao.deleteAll()
+}
+
+@Singleton
+class CopyNamesRepositoryImpl @Inject constructor(
+    private val dao: CopyNameDao,
+) : CopyNamesRepository {
+    override val names: Flow<Map<Pair<String, ProfileType>, String>> = dao.observe().map { rows ->
+        rows.mapNotNull { row ->
+            val profile = ProfileType.entries.firstOrNull { it.name == row.profile }
+            profile?.let { (row.packageName to it) to row.name }
+        }.toMap()
+    }
+
+    override suspend fun rename(packageName: String, profile: ProfileType, name: String) {
+        val clean = name.trim()
+        if (clean.isEmpty()) {
+            dao.delete(packageName, profile.name)
+        } else {
+            dao.save(CopyNameEntity(packageName, profile.name, clean))
+        }
     }
 
     override suspend fun clear() = dao.deleteAll()

@@ -28,7 +28,8 @@ class AppsGateway @Inject constructor(
     fun loadApps(): List<ManagedApp> {
         val personal = labels(Process.myUserHandle())
         val work = profiles.workUser()?.let { labels(it) }.orEmpty()
-        return mergeApps(personal, work, exclude = context.packageName)
+        val twin = profiles.twinUser()?.let { labels(it) }.orEmpty()
+        return mergeApps(personal, work, exclude = context.packageName, twin = twin)
     }
 
     fun loadIcon(packageName: String): Bitmap? {
@@ -41,6 +42,7 @@ class AppsGateway @Inject constructor(
         val user = when (profile) {
             ProfileType.PERSONAL -> Process.myUserHandle()
             ProfileType.WORK -> profiles.workUser() ?: return AppActionResult.NO_WORK_PROFILE
+            ProfileType.TWIN -> profiles.twinUser() ?: return AppActionResult.APP_NOT_FOUND
         }
         if (profile == ProfileType.WORK && profiles.isPaused(user)) {
             return AppActionResult.WORK_PROFILE_PAUSED
@@ -88,11 +90,12 @@ class AppsGateway @Inject constructor(
     }
 }
 
-/** Combines both profiles into one list, sorted by name. */
+/** Combines the profiles into one list, sorted by name. A twin only exists beside its original. */
 fun mergeApps(
     personal: Map<String, String>,
     work: Map<String, String>,
     exclude: String,
+    twin: Map<String, String> = emptyMap(),
 ): List<ManagedApp> =
     (personal.keys + work.keys)
         .filter { it != exclude }
@@ -102,6 +105,7 @@ fun mergeApps(
                 label = personal[name] ?: work.getValue(name),
                 inPersonal = name in personal,
                 inWork = name in work,
+                inTwin = name in twin,
             )
         }
         .sortedBy { it.label.lowercase() }

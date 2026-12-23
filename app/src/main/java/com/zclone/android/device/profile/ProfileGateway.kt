@@ -34,8 +34,35 @@ class ProfileGateway @Inject constructor(
     private val userManager = context.getSystemService(UserManager::class.java)
     private val policyManager = context.getSystemService(DevicePolicyManager::class.java)
 
-    fun workUser(): UserHandle? =
-        launcherApps.profiles.firstOrNull { it != Process.myUserHandle() && isManaged(it) }
+    private fun otherUsers(): List<UserHandle> =
+        launcherApps.profiles.filter { it != Process.myUserHandle() }
+
+    /**
+     * Android 15 can say exactly which profile is the Work Profile. On older versions, the one
+     * that contains Z-Clone is preferred, so that a phone maker's twin space is not mistaken for it.
+     */
+    fun workUser(): UserHandle? {
+        val others = otherUsers()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            return others.firstOrNull {
+                launcherApps.getLauncherUserInfo(it)?.userType == UserManager.USER_TYPE_PROFILE_MANAGED
+            }
+        }
+        return others.firstOrNull { containsZClone(it) } ?: others.firstOrNull()
+    }
+
+    /** A copy space made by the phone, such as App Twin. Many phones hide it from other apps. */
+    fun twinUser(): UserHandle? {
+        val work = workUser()
+        return otherUsers().firstOrNull { it != work }
+    }
+
+    private fun containsZClone(user: UserHandle): Boolean =
+        try {
+            launcherApps.getActivityList(context.packageName, user).isNotEmpty()
+        } catch (_: SecurityException) {
+            false
+        }
 
     fun isPaused(user: UserHandle): Boolean = userManager.isQuietModeEnabled(user)
 
@@ -119,13 +146,4 @@ class ProfileGateway @Inject constructor(
         } else {
             policyManager.isProfileOwnerApp(context.packageName)
         }
-
-    /**
-     * Android 15 can say exactly what kind of profile this is. Older versions cannot, so any
-     * second profile visible to the app is treated as the Work Profile there.
-     */
-    private fun isManaged(user: UserHandle): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return true
-        return launcherApps.getLauncherUserInfo(user)?.userType == UserManager.USER_TYPE_PROFILE_MANAGED
-    }
 }

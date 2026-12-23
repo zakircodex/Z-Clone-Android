@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.2.0 (test version)
+
+- Home shows every copy of your apps as an icon that opens with one tap
+- Copies can be renamed
+- App Twin copies appear too, on phones that let other apps see them
+- Help explains how to use several accounts within each app's own limits
+
 ## 0.1.0 (test version)
 
 - Checks whether the device can create a Work Profile

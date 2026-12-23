@@ -33,6 +33,14 @@ interface SelectedAppsRepository {
     suspend fun clear()
 }
 
+interface CopyNamesRepository {
+    val names: Flow<Map<Pair<String, ProfileType>, String>>
+
+    /** A blank name removes the custom name. */
+    suspend fun rename(packageName: String, profile: ProfileType, name: String)
+    suspend fun clear()
+}
+
 interface SettingsRepository {
     val themeMode: Flow<ThemeMode>
     suspend fun setThemeMode(mode: ThemeMode)

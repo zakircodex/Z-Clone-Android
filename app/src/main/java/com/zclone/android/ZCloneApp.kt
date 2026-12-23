@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
@@ -88,6 +89,13 @@ fun ZCloneApp() {
                 }
             }
         },
+        floatingActionButton = {
+            if (current == Destination.DASHBOARD) {
+                FloatingActionButton(onClick = { navController.navigate(Destination.SELECT.route) }) {
+                    Icon(painterResource(R.drawable.ic_add), stringResource(R.string.action_select_apps))
+                }
+            }
+        },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         NavHost(
@@ -98,12 +106,7 @@ fun ZCloneApp() {
             composable(Destination.DASHBOARD.route) {
                 DashboardScreen(
                     onSetUp = { navController.navigate(Destination.SETUP.route) },
-                    onManageApps = {
-                        navController.navigate(Destination.APPS.route) {
-                            popUpTo(navController.graph.findStartDestination().id)
-                            launchSingleTop = true
-                        }
-                    },
+                    snackbar = snackbar,
                 )
             }
             composable(Destination.APPS.route) {

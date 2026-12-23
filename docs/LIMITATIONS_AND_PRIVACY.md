@@ -18,14 +18,14 @@ Do not ask team members to turn Play Protect off.
 - The user installs work apps from Play Store and needs a Google account inside the Work Profile.
 - A device managed by an organization, or one that already has a Work Profile, may refuse setup.
 - Newer Android versions may need internet access during setup to update Google Play services.
-- Before Android 15, a phone maker's "dual apps" profile may be mistaken for a Work Profile.
+- App Twin or "dual apps" copies are made in Android settings. Many phones hide them from other apps, so Z-Clone may not be able to show them.
 - The in-app language choice needs Android 13. Older versions follow the phone's language.
 - Removing the Work Profile deletes all apps and data inside it. This is done in Android settings.
 
 ## Privacy
 
 - Z-Clone requests no permissions of its own, including internet access.
-- It stores the package names of selected apps and the theme choice, only on the device.
+- It stores the package names of selected apps, the names you give to copies and the theme choice, only on the device.
 - It never reads messages, notifications, OTPs or passwords, and never changes other apps.
 - It sets no password, lock or wipe policy in the Work Profile.
 - It holds no secrets, so Android Keystore is not used.
